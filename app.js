@@ -389,7 +389,7 @@
           gated = true;
           root.classList.add('is-gated');
           const tipEl = $('.loader__tip');
-          if (tipEl) tipEl.textContent = 'Click or press any key to start';
+          if (tipEl) tipEl.textContent = hover ? 'Click or press any key to start' : 'Tap to start';
           clearTimeout(loaderTimer);
           loaderTimer = setTimeout(endLoader, 7000);
         }, 450);
