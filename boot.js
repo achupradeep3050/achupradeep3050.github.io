@@ -9,7 +9,7 @@
     if (!reduced && !seen && !deep) {
       d.classList.add('is-loading');
       /* Safety net: never leave the loading screen up if app.js fails to load. */
-      setTimeout(function () { d.classList.remove('is-loading'); }, 4500);
+      setTimeout(function () { if (!window.__apAlive) d.classList.remove('is-loading'); }, 4500);
     }
   } catch (e) { /* storage blocked: skip the loading screen */ }
 })();

@@ -1,6 +1,7 @@
 /* achupradeep.online v3: plain JavaScript, no dependencies. */
 (() => {
   'use strict';
+  window.__apAlive = true; /* tells boot.js the loading screen is being handled here */
   const d = document;
   const root = d.documentElement;
   const $ = (s, c = d) => c.querySelector(s);
@@ -35,8 +36,9 @@
     setTimeout(() => root.classList.remove('is-loading'), 400);
     afterLoader();
   }
+  let loaderTimer;
   if (!loaderDone) {
-    setTimeout(endLoader, 1900);
+    loaderTimer = setTimeout(endLoader, 1900);
     loader.addEventListener('click', endLoader);
     addEventListener('keydown', endLoader, { once: true });
   }
@@ -228,15 +230,18 @@
     const PAD = 0.03;     /* skip the encoder padding at both ends */
     const AC = window.AudioContext || window.webkitAudioContext;
     const hover = matchMedia('(hover: hover)').matches;
+    const GESTURES = ['mousedown', 'pointerup', 'touchend', 'click', 'keydown'];
     let ctx, master, buffer, el, pumpTimer;
     let nextAt = 0;
     let firstSeg = true;
     let loading = false;
+    let gated = false;
     let on = false;
-    let unbindKick = () => {};
     let pref = null;
     try { pref = localStorage.getItem('ap_radio'); } catch (e) { /* ignore */ }
     const saveData = !!(navigator.connection && navigator.connection.saveData);
+    /* auto: the music should start by itself. It stays true until it has started or the visitor used the button. */
+    let auto = pref !== 'off' && !saveData;
 
     const curve = (up) => {
       const a = new Float32Array(33);
@@ -251,6 +256,7 @@
       radioBtn.title = on ? 'Radio on' + (hover ? ' (M to mute)' : '') : 'Radio off' + (hover ? ' (M to play)' : '');
     };
     const remember = (v) => { try { localStorage.setItem('ap_radio', v); } catch (e) { /* ignore */ } };
+    const announce = () => help(hover ? 'Radio on. Press <b>M</b> or use the Radio button to mute.' : 'Radio on. Tap the bars at the top to mute.', 5200);
     const fadeTo = (v, secs) => {
       const t = ctx.currentTime;
       master.gain.cancelScheduledValues(t);
@@ -281,33 +287,47 @@
       clearInterval(pumpTimer);
       pumpTimer = setInterval(pump, 400);
     }
-    function fallback() {
+    function useElement() {
       /* No Web Audio, or decoding failed: a plain looping element. */
       if (!el) { el = new Audio(SRC); el.loop = true; el.volume = VOL; }
       if (on) el.play().catch(() => { on = false; paint(); });
+    }
+    function load() {
+      if (buffer || loading || !ctx) return;
+      loading = true;
+      fetch(SRC)
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+        .then((b) => { buffer = b; loading = false; if (on && ctx.state === 'running') arm(); })
+        .catch(() => { loading = false; useElement(); });
+    }
+    function ensure() {
+      if (ctx || !AC) return;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      /* Fires when the browser lets the sound run: straight away where autoplay is allowed, otherwise on the first gesture. */
+      ctx.addEventListener('statechange', () => { if (ctx.state === 'running' && auto && !on) begin(); });
+    }
+    function begin() {
+      on = true;
+      auto = false;
+      paint();
+      unbindKick();
+      if (buffer) arm(); else load();
+      announce();
+      if (gated && !loaderDone) setTimeout(endLoader, 500);
     }
     function start() {
       if (on) return;
       on = true;
       paint();
-      if (el || !AC) { fallback(); return; }
-      if (!ctx) {
-        ctx = new AC();
-        master = ctx.createGain();
-        master.gain.value = 0;
-        master.connect(ctx.destination);
-      }
-      const ready = ctx.resume ? ctx.resume() : Promise.resolve();
-      ready.then(() => {
+      if (el || !AC) { useElement(); return; }
+      ensure();
+      ctx.resume().then(() => {
         if (!on) return;
-        if (buffer) { arm(); return; }
-        if (loading) return;
-        loading = true;
-        fetch(SRC)
-          .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-          .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
-          .then((b) => { buffer = b; loading = false; if (on) arm(); })
-          .catch(() => { loading = false; fallback(); });
+        if (buffer) arm(); else load();
       }).catch(() => { on = false; paint(); });
     }
     function stop() {
@@ -322,9 +342,23 @@
       }
     }
     function toggle() {
+      auto = false;
       unbindKick();
       if (on) { stop(); remember('off'); } else { start(); remember('on'); }
     }
+    /* Any real click, tap or key press: ask the browser again to let the sound run. */
+    function kick(e) {
+      if (!auto || on) { unbindKick(); return; }
+      if (e.type === 'keydown' && ['Escape', 'Shift', 'Control', 'Alt', 'Meta', 'm', 'M'].indexOf(e.key) > -1) return;
+      if (radioBtn.contains(e.target)) return;
+      if (ctx) { ctx.resume().catch(() => {}); return; }
+      on = true;
+      auto = false;
+      paint();
+      unbindKick();
+      useElement();
+    }
+    function unbindKick() { GESTURES.forEach((t) => removeEventListener(t, kick, true)); }
 
     radioBtn.hidden = false;
     paint();
@@ -339,23 +373,27 @@
       if (el) { if (d.hidden) el.pause(); else el.play().catch(() => {}); }
     });
 
-    /* Browsers only allow sound after a real click, tap or key press, so the music starts on the first one,
-       unless the visitor turned it off before or asked the browser to save data. */
-    if (pref !== 'off' && !saveData) {
-      const unbind = () => { removeEventListener('pointerup', kick, true); removeEventListener('keydown', kick, true); };
-      unbindKick = unbind;
-      function kick(e) {
-        if (e.type === 'keydown') {
-          const plain = (e.key && e.key.length === 1 && e.key !== ' ') || e.key === 'Enter';
-          if (!plain || e.metaKey || e.ctrlKey || e.altKey || e.key === 'm' || e.key === 'M') return;
-        }
-        unbind();
-        if (on || radioBtn.contains(e.target)) return;
-        start();
-        help(hover ? 'Radio on. Press <b>M</b> or use the Radio button to mute.' : 'Radio on. Tap the bars at the top to mute.', 5200);
+    /* Autoplay. The page asks for sound as it loads. Browsers that allow it start the music at once.
+       The others refuse until the visitor clicks, taps or presses a key, so the loading screen turns
+       into a "press to start" screen and the first gesture anywhere starts the music. */
+    if (auto) {
+      ensure();
+      GESTURES.forEach((t) => addEventListener(t, kick, true));
+      if (ctx) {
+        load();
+        if (ctx.state === 'running') begin(); else ctx.resume().catch(() => {});
       }
-      addEventListener('pointerup', kick, true);
-      addEventListener('keydown', kick, true);
+      if (!loaderDone) {
+        setTimeout(() => {
+          if (on || loaderDone) return;
+          gated = true;
+          root.classList.add('is-gated');
+          const tipEl = $('.loader__tip');
+          if (tipEl) tipEl.textContent = 'Click or press any key to start';
+          clearTimeout(loaderTimer);
+          loaderTimer = setTimeout(endLoader, 7000);
+        }, 450);
+      }
     }
   }
 
