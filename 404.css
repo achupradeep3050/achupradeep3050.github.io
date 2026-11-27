@@ -1,0 +1,6 @@
+.lost{min-height:100svh;display:grid;place-items:center;text-align:center;
+  background:linear-gradient(rgba(14,6,32,.82),rgba(14,6,32,.9)),url("/assets/art/coast-1600.webp") center/cover no-repeat;filter:none}
+.lost__in{padding:40px 20px;display:grid;justify-items:center;gap:14px}
+.lost__code{font:600 18px/1 var(--cond);letter-spacing:.3em;color:var(--muted)}
+.lost__word{font:400 clamp(72px,19vw,220px)/.9 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#d63a3a;text-shadow:.03em .03em 0 #05020c}
+.lost__line{margin-bottom:16px;font:500 20px/1.4 var(--body);color:var(--cream)}

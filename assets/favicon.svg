@@ -1,20 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="g" cx="50%" cy="42%" r="60%">
-      <stop offset="0%" stop-color="#7FB8FF"></stop>
-      <stop offset="55%" stop-color="#4D9FFF"></stop>
-      <stop offset="100%" stop-color="#4D9FFF" stop-opacity="0"></stop>
-    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1a86"/>
+      <stop offset=".55" stop-color="#ff3d94"/>
+      <stop offset="1" stop-color="#ffb24a"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="96" fill="#0A0D12"></rect>
-  <g fill="none" stroke="#DCE7F5" stroke-width="6" opacity="0.5">
-    <circle cx="256" cy="256" r="150" transform="rotate(20 256 256) scale(1 0.55)" transform-origin="256 256"></circle>
-    <circle cx="256" cy="256" r="150" transform="rotate(-35 256 256) scale(1 0.55)" transform-origin="256 256"></circle>
-  </g>
-  <g fill="none" stroke="#4D9FFF" stroke-width="7">
-    <polygon points="256,120 372,256 256,392 140,256"></polygon>
-    <polygon points="256,160 332,256 256,352 180,256" opacity="0.6"></polygon>
-  </g>
-  <circle cx="256" cy="256" r="92" fill="url(#g)"></circle>
-  <circle cx="256" cy="256" r="30" fill="#EAF4FF"></circle>
+  <rect width="64" height="64" rx="12" fill="url(#g)"/>
+  <path d="M32 9l6.2 15.6 16.8 1.2-12.9 10.8 4.1 16.3L32 44l-14.2 8.9 4.1-16.3L9 25.8l16.8-1.2z" fill="#fff4e3" stroke="#12062b" stroke-width="3" stroke-linejoin="round"/>
 </svg>

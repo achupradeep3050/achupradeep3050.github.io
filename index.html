@@ -1,264 +1,474 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Achu Pradeep — Linux DevOps · AI Agents · Algo-Trading</title>
-<meta name="description" content="Achu Pradeep — Linux DevOps Engineer, AI-Agent Developer and Algorithmic-Trading Systems Builder. 4+ years building observable, hardened infrastructure, autonomous agents and 24/7 trading systems." />
-<meta name="author" content="Achu Pradeep" />
-<meta name="theme-color" content="#0A0D12" />
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Achu Pradeep — Command Cosmos" />
-<meta property="og:description" content="Linux DevOps Engineer · AI-Agent Developer · Algorithmic-Trading Systems Builder." />
-<meta property="og:image" content="assets/og-cover.svg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Achu Pradeep — Command Cosmos" />
-<meta name="twitter:description" content="Linux DevOps Engineer · AI-Agent Developer · Algorithmic-Trading Systems Builder." />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-
-<!-- Import map for three.js + addons -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Achu Pradeep | Linux DevOps, AI agents, trading systems</title>
+<meta name="description" content="Achu Pradeep is a Linux DevOps engineer in Aluva, Kerala. He builds multi-agent AI systems, trading engines and security tooling, and runs them in production.">
+<meta name="author" content="Achu Pradeep">
+<meta name="theme-color" content="#12062b">
+<link rel="canonical" href="https://achupradeep.online/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://achupradeep.online/">
+<meta property="og:title" content="Achu Pradeep | Linux DevOps, AI agents, trading systems">
+<meta property="og:description" content="Linux DevOps engineer in Aluva, Kerala. Builds multi-agent AI systems, trading engines and security tooling.">
+<meta property="og:image" content="https://achupradeep.online/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://achupradeep.online/assets/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=3.0.0">
+<script src="boot.js?v=3.0.0"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Achu Pradeep","url":"https://achupradeep.online/","image":"https://achupradeep.online/assets/og.jpg","jobTitle":"Linux DevOps Engineer","address":{"@type":"PostalAddress","addressLocality":"Aluva","addressRegion":"Kerala","addressCountry":"IN"},"email":"mailto:achupradeep3050@gmail.com","sameAs":["https://github.com/achupradeep3050","https://www.linkedin.com/in/achu-pradeep-702667404"],"knowsAbout":["Linux administration","DevOps","CI/CD","AI agents","Algorithmic trading systems","Security operations"]}
 </script>
-<!-- GSAP + Lenis (UMD globals) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 </head>
 <body>
+<a class="skip" href="#brief">Skip to content</a>
 
-<!-- ============ BOOT LOADER ============ -->
-<div id="boot" class="boot" aria-hidden="true">
-  <div class="boot__inner">
-    <div class="boot__core" aria-hidden="true"><span></span><span></span><span></span></div>
-    <pre id="bootlog" class="boot__log"></pre>
-    <div class="boot__bar"><i id="bootbar"></i></div>
-    <button id="bootskip" class="boot__skip" type="button">skip&nbsp;›</button>
+<!-- Loading screen: only shown when boot.js adds .is-loading to <html> -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__panels">
+    <div class="loader__panel"><img src="assets/art/ops-640.webp" alt="" width="640" height="800" loading="lazy"></div>
+    <div class="loader__panel"><img src="assets/art/agents-640.webp" alt="" width="640" height="800" loading="lazy"></div>
+    <div class="loader__panel"><img src="assets/art/trading-640.webp" alt="" width="640" height="800" loading="lazy"></div>
+    <div class="loader__panel"><img src="assets/art/security-640.webp" alt="" width="640" height="800" loading="lazy"></div>
+  </div>
+  <div class="loader__foot">
+    <div class="loader__mark">Achu Pradeep</div>
+    <div class="loader__bar"><i></i></div>
+    <p class="loader__tip">Loading the brief. Click or press any key to skip.</p>
   </div>
 </div>
 
-<!-- ============ PERSISTENT 3D COSMOS ============ -->
-<canvas id="cosmos" aria-hidden="true"></canvas>
-<div class="cosmos-fallback" aria-hidden="true"></div>
-<div id="cursor-light" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<!-- ============ NAV ============ -->
-<header class="nav" id="nav">
-  <a class="nav__brand" href="#hero" data-fly="hero">
-    <span class="nav__mark" aria-hidden="true"></span>
-    <span class="nav__name" id="navName">ACHU<em>PRADEEP</em></span>
-  </a>
-  <span class="nav__role" aria-hidden="true"><span id="navRole"></span><span class="cursor cursor--nav"></span></span>
-  <nav class="nav__links" aria-label="Primary">
-    <a href="#about" data-fly="about">About</a>
-    <a href="#skills" data-fly="skills">Skills</a>
-    <a href="#projects" data-fly="projects">Projects</a>
-    <a href="#trading" data-fly="trading">Trading</a>
-    <a href="#experience" data-fly="experience">Experience</a>
-    <a href="#contact" data-fly="contact">Contact</a>
+<header class="menu" id="menu">
+  <a class="menu__brand" href="#top" aria-label="Achu Pradeep, back to top">Achu Pradeep</a>
+  <nav class="menu__tabs" aria-label="Sections">
+    <a href="#brief" data-tab="brief">Brief</a>
+    <a href="#stats" data-tab="stats">Stats</a>
+    <a href="#loadout" data-tab="loadout">Loadout</a>
+    <a href="#missions" data-tab="missions">Missions</a>
+    <a href="#map" data-tab="map">Map</a>
+    <a href="#contact" data-tab="contact">Contacts</a>
   </nav>
-  <a class="nav__cta" href="assets/Achu-Pradeep-Resume.pdf?v=20261008" target="_blank" rel="noopener">Resume</a>
-  <button class="nav__menu" id="navmenu" type="button" aria-label="Menu"><span></span><span></span></button>
+  <div class="menu__hud" aria-hidden="true">
+    <span class="hud-clock" id="clock">--:-- IST</span>
+    <span class="hud-stars" id="stars"><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
 </header>
-
-<!-- scroll-scrubbed 3D flying name -->
-<div class="fly-name" id="flyName" aria-hidden="true"><span class="fly-name__inner">ACHU&nbsp;<em>PRADEEP</em></span></div>
 
 <main>
 
-<!-- ============ HERO ============ -->
-<section id="hero" class="section hero" data-cam="hero" data-screen-label="Hero">
-  <div class="hero__pin">
-  <div class="hero__content">
-    <div class="hero__eyebrow"><span class="dot"></span>COMMAND&nbsp;COSMOS&nbsp;//&nbsp;OPERATOR ONLINE</div>
-    <h1 class="hero__name" id="heroNameSlot"><span class="slot-ghost">ACHU&nbsp;PRADEEP</span></h1>
-    <div class="hero__role"><span id="role-type"></span><span class="cursor cursor--role" aria-hidden="true"></span></div>
-    <p class="hero__sub">Linux DevOps Engineer building observable, hardened infrastructure — plus autonomous AI agents and 24/7 algorithmic-trading systems.</p>
-    <div class="hero__meta">
-      <span><i data-i="loc"></i>Aluva, Kerala · India</span>
-      <span><i data-i="exp"></i>4+ years</span>
-      <span><i data-i="cert"></i>RHCSA · RHCE · CEH</span>
-    </div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-zone="Aluva, Kerala">
+  <picture class="hero__art">
+    <source media="(max-width: 900px)" srcset="assets/art/hero-m-800.webp 800w, assets/art/hero-m-1216.webp 1216w" sizes="100vw">
+    <source srcset="assets/art/hero-1280.webp 1280w, assets/art/hero-1920.webp 1920w, assets/art/hero-2688.webp 2688w" sizes="100vw">
+    <img src="assets/art/hero-1920.webp" width="2688" height="1520" alt="Illustration of Achu Pradeep in an orange hoodie holding a phone, in front of a Kerala backwater at sunset with coconut palms, a houseboat and a city skyline" fetchpriority="high">
+  </picture>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__copy">
+    <p class="script hero__kicker">Aluva, Kerala</p>
+    <h1 class="logo"><span>Achu</span> <span>Pradeep</span></h1>
+    <p class="hero__line">Linux DevOps engineer. I build AI agents, trading systems and security tooling, then run them in production.</p>
     <div class="hero__cta">
-      <a class="btn btn--primary magnetic" href="#projects" data-fly="projects">Enter the World</a>
-      <a class="btn btn--ghost magnetic" href="assets/Achu-Pradeep-Resume.pdf?v=20261008" target="_blank" rel="noopener">Download Resume</a>
+      <a class="btn btn--primary" href="#missions">See the missions</a>
+      <a class="btn" href="#contact">Open the phone</a>
     </div>
   </div>
-  <div class="hero__scroll" aria-hidden="true"><span>scroll to travel</span><i></i></div>
+
+  <nav class="radar" aria-label="Page map">
+    <div class="radar__map">
+      <svg viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+        <path class="radar__road" d="M-10 118 L48 104 L92 112 L128 70 L176 58 L230 30"/>
+        <path class="radar__road radar__road--b" d="M30 -10 L48 104 L60 160"/>
+        <path class="radar__road radar__road--b" d="M128 70 L150 160"/>
+        <path class="radar__road radar__road--b" d="M-10 44 L128 70"/>
+        <path class="radar__water" d="M150 -10 L230 -10 L230 18 L176 44 Z"/>
+      </svg>
+      <a class="blip blip--1" href="#brief"><b>B</b><span>Brief</span></a>
+      <a class="blip blip--2" href="#stats"><b>S</b><span>Stats</span></a>
+      <a class="blip blip--3" href="#loadout"><b>L</b><span>Loadout</span></a>
+      <a class="blip blip--4" href="#missions"><b>M</b><span>Missions</span></a>
+      <a class="blip blip--5" href="#map"><b>?</b><span>Map</span></a>
+      <a class="blip blip--6" href="#contact"><b>C</b><span>Contacts</span></a>
+      <i class="radar__you" aria-hidden="true"></i>
+      <i class="radar__n" aria-hidden="true">N</i>
+    </div>
+    <div class="radar__bars" aria-hidden="true"><i class="radar__hp" id="hp"></i><i class="radar__ar"></i></div>
+  </nav>
+
+  <a class="hero__next" href="#brief"><kbd>↓</kbd> Scroll to continue</a>
+</section>
+
+<!-- ================= BRIEF ================= -->
+<section class="sec brief" id="brief" data-zone="The Brief">
+  <div class="wrap brief__grid">
+    <div class="collage reveal" aria-hidden="true">
+      <div class="collage__a"><img src="assets/art/ops-640.webp" srcset="assets/art/ops-640.webp 640w, assets/art/ops-896.webp 896w" sizes="(max-width: 900px) 60vw, 380px" alt="" width="896" height="1120" loading="lazy"></div>
+      <div class="collage__b"><img src="assets/art/agents-640.webp" srcset="assets/art/agents-640.webp 640w, assets/art/agents-896.webp 896w" sizes="(max-width: 900px) 50vw, 300px" alt="" width="896" height="1120" loading="lazy"></div>
+    </div>
+    <div class="brief__text">
+      <header class="head reveal">
+        <p class="script head__kicker">The brief</p>
+        <h2>Ops by day.<br>Builds by night.</h2>
+      </header>
+      <div class="prose reveal">
+        <p>I started in Linux and server administration. I hold two Red Hat certifications and have spent four-plus years running production systems in Kerala and Dubai. That is still my day job: CI/CD, monitoring, hardening and SIEM for enterprise clients.</p>
+        <p>Around it I build my own products end to end: multi-agent AI systems, trading engines and bots, and security tooling. I write the engine, the service, the front end and the deploy, and then I keep it running.</p>
+        <p class="prose__pull">Every trading system I ship carries its own measurement, including the ideas that measurement rejected.</p>
+      </div>
+      <dl class="tags3 reveal">
+        <div><dt>Base</dt><dd>Aluva, Kerala, India</dd></div>
+        <div><dt>Day job</dt><dd>DevOps Engineer, PanApps Inc.</dd></div>
+        <div><dt>Languages</dt><dd>English, Malayalam</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section id="about" class="section about" data-cam="about" data-screen-label="About">
-  <div class="wrap about__grid">
-    <div class="about__portrait">
-      <div class="portrait-persp">
-      <div class="portrait-frame" id="pframe">
-        <div class="pframe__stack">
-          <img class="pframe__img" src="assets/portrait.jpg" alt="Achu Pradeep" />
-          <img class="pframe__img" src="assets/portrait-3.jpg" alt="" aria-hidden="true" />
-          <img class="pframe__img" src="assets/portrait-2.jpg" alt="" aria-hidden="true" />
-        </div>
-        <span class="portrait-grade"></span>
-        <span class="portrait-grid"></span>
-        <span class="portrait-hud portrait-hud--tl"></span>
-        <span class="portrait-hud portrait-hud--br"></span>
-        <span class="portrait-scan"></span>
-        <div class="pframe__hud"><span class="pframe__rec"><i></i>AI PORTRAIT · LIVE</span><span class="pframe__tc" id="ptc">00:00:00:00</span></div>
-        <span class="portrait-tag">// OPERATOR — A. PRADEEP</span>
-        <span class="pframe__frameno" id="pfno">FRM 01/03</span>
-      </div>
-      </div>
-      <div class="name-dock" id="nameDock" aria-hidden="true"></div>
-    </div>
-    <div class="about__body">
-      <p class="kicker">01 — The Operator</p>
-      <h2 class="h2">I run a glowing command cosmos.</h2>
-      <p class="lead">Achu Pradeep is a Linux DevOps engineer based in Aluva, Kerala, with 4+ years building and securing production systems. He architects observable, hardened infrastructure, develops autonomous AI agents with tool-use, and engineers 24/7 algorithmic-trading systems — bringing a SOC-grade security mindset to everything he ships.</p>
-      <div class="stats">
-        <div class="stat"><b class="count" data-to="4" data-suffix="+">0</b><span>Years experience</span></div>
-        <div class="stat"><b>3</b><span>Red Hat / EC-Council certs</span></div>
-        <div class="stat"><b class="count" data-to="6" data-suffix="+">0</b><span>Featured systems</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS ============ -->
-<section id="skills" class="section skills" data-cam="skills" data-screen-label="Skills">
-  <div class="skills__pin">
-    <div class="wrap skills__head">
-      <p class="kicker">02 — Systems Orbit</p>
-      <h2 class="h2">Everything orbiting the core.</h2>
-      <p class="skills__hint"><span>scroll to traverse the orbit</span><i>→</i></p>
-    </div>
-    <div class="skills__viewport">
-      <div class="skills__grid" id="skillgrid"></div>
-    </div>
-    <div class="wrap skills__progress"><i id="skillbar"></i></div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section id="projects" class="section projects" data-cam="projects" data-screen-label="Projects">
+<!-- ================= STATS ================= -->
+<section class="sec stats" id="stats" data-zone="Stats">
   <div class="wrap">
-    <p class="kicker">03 — The Constellation</p>
-    <h2 class="h2">Six modules in the dark.</h2>
-    <p class="section-hint" id="proj-hint">Select a module<span class="hint-sub"> — tap a glowing node above or a card below</span></p>
-  </div>
-  <div class="constellation-stage" id="constellation" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="proj-grid" id="projgrid"></div>
+    <header class="head reveal">
+      <p class="script head__kicker">Stats</p>
+      <h2>The numbers on file.</h2>
+      <p class="head__sub">Counts from my résumé and my own repositories. Nothing here is a self-rating.</p>
+    </header>
+    <div class="stats__grid">
+      <section class="board reveal" aria-labelledby="st-career">
+        <h3 id="st-career">Career</h3>
+        <dl>
+          <div><dt>Years running production systems</dt><dd>4+</dd></div>
+          <div><dt>Red Hat certifications</dt><dd>RHCE, RHCSA</dd></div>
+          <div><dt>RHCSA certificate ID</dt><dd>170-179-113</dd></div>
+          <div><dt>Countries worked in</dt><dd>India, UAE</dd></div>
+          <div><dt>End users supported in Dubai</dt><dd>100+</dd></div>
+          <div><dt>First paid IT job</dt><dd>2014</dd></div>
+        </dl>
+      </section>
+      <section class="board reveal" aria-labelledby="st-builds">
+        <h3 id="st-builds">Builds</h3>
+        <dl>
+          <div><dt>Projects on this page</dt><dd>18</dd></div>
+          <div><dt>Agents in the open-source research desk</dt><dd>5</dd></div>
+          <div><dt>Native MQL5 expert advisors in mt5-lab</dt><dd>11</dd></div>
+          <div><dt>Public signal sites run by the gold system</dt><dd>5</dd></div>
+          <div><dt>Distro releases exhume's packages are install-tested on</dt><dd>14</dd></div>
+          <div><dt>Security findings fixed and test-pinned in ALT_MENDER</dt><dd>9</dd></div>
+        </dl>
+      </section>
+    </div>
   </div>
 </section>
 
-<!-- ============ TRADING LAB ============ -->
-<section id="trading" class="section trading" data-cam="trading" data-screen-label="Trading Lab">
-  <div class="wrap trading__grid">
-    <div class="trading__body reveal">
-      <p class="kicker">04 — Market Signals</p>
-      <h2 class="h2">A lab that never sleeps.</h2>
-      <p class="lead">Pine Script v5 strategies grounded in SMC / ICT — Fair-Value-Gaps, EMA/SMA structure — wired into FastAPI + React dashboards that trade gold and forex 24/7 across OANDA and MetaTrader 5, with automated risk controls and Telegram alerts.</p>
-      <ul class="tags tags--lg">
-        <li>Pine Script v5</li><li>TradingView</li><li>SMC / ICT</li><li>FVG</li><li>EMA / SMA</li><li>OANDA</li><li>MetaTrader 5</li>
+<!-- ================= LOADOUT ================= -->
+<section class="sec loadout" id="loadout" data-zone="Loadout">
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="script head__kicker">Loadout</p>
+      <h2>Pick a slot.</h2>
+      <p class="head__sub">Eight slots, one per kind of work. Select a slot to see what is in it.</p>
+    </header>
+    <div class="loadout__grid reveal">
+      <div class="wheel" id="wheel" hidden>
+        <svg viewBox="-200 -200 400 400" role="group" aria-label="Loadout wheel"></svg>
+        <div class="wheel__hub" aria-hidden="true"><b id="wheelName">Linux</b><span id="wheelCount">9 tools</span></div>
+      </div>
+      <ul class="slots" id="slots">
+        <li data-short="Linux"><h3>Linux and systems</h3><p>The base layer. Installs, tuning, access and recovery.</p><ul><li>RHEL</li><li>CentOS</li><li>Fedora</li><li>Kali</li><li>systemd</li><li>SELinux</li><li>LVM</li><li>Kernel tuning</li><li>LDAP</li></ul></li>
+        <li data-short="CI/CD"><h3>CI/CD and containers</h3><p>Getting code from a commit to a running service.</p><ul><li>Jenkins</li><li>Ansible</li><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>Apache NiFi</li><li>Bash</li></ul></li>
+        <li data-short="Cloud"><h3>Cloud and edge</h3><p>Where the services live and how traffic reaches them.</p><ul><li>AWS EC2</li><li>AWS S3</li><li>AWS IAM</li><li>Cloudflare Workers</li><li>Nginx</li><li>Apache</li><li>OpenVPN</li></ul></li>
+        <li data-short="Monitor"><h3>Monitoring and backup</h3><p>Knowing it broke before the client does.</p><ul><li>Zabbix</li><li>Prometheus</li><li>Grafana</li><li>Alerting</li><li>Scheduled backups</li><li>Restore drills</li></ul></li>
+        <li data-short="Security"><h3>Security and SOC</h3><p>Detection, scanning and hardening.</p><ul><li>Wazuh SIEM</li><li>OpenVAS / GVM</li><li>ClamAV</li><li>ModSecurity</li><li>fail2ban</li><li>OpenSearch</li><li>Server hardening</li></ul></li>
+        <li data-short="AI agents"><h3>AI and agents</h3><p>Multi-agent systems with memory, tools and a human in the loop.</p><ul><li>Python</li><li>Multi-agent pipelines</li><li>MCP</li><li>CrewAI</li><li>LangGraph</li><li>Ollama</li><li>Claude Code</li><li>Semantic memory</li></ul></li>
+        <li data-short="App + data"><h3>Apps and data</h3><p>Services, front ends and the databases under them.</p><ul><li>FastAPI</li><li>Django</li><li>Next.js / React</li><li>TypeScript</li><li>C# / .NET 8</li><li>Go</li><li>PostgreSQL</li><li>MariaDB</li><li>SQLite</li><li>Redis</li></ul></li>
+        <li data-short="Trading"><h3>Trading tech</h3><p>Brokers, exchanges and the code that talks to them.</p><ul><li>MetaTrader 5 / MQL5</li><li>Binance API</li><li>Pine Script</li><li>CCXT</li><li>OANDA</li><li>Solidity / Foundry</li></ul></li>
       </ul>
     </div>
-    <div class="trading__viz reveal" aria-hidden="true">
-      <img class="viz-chart" src="assets/trading-chart.jpg" alt="" />
-      <span class="viz-grid"></span>
-      <span class="viz-scan"></span>
-      <span class="viz-fvg viz-fvg--1"></span>
-      <span class="viz-fvg viz-fvg--2"></span>
-      <span class="viz-live"><i></i>LIVE · XAUUSD</span>
-      <div class="viz-tag">market signal field · stylized capture</div>
-    </div>
   </div>
 </section>
 
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience" class="section experience" data-cam="experience" data-screen-label="Experience">
+<!-- ================= MISSIONS ================= -->
+<section class="sec missions" id="missions" data-zone="Missions">
   <div class="wrap">
-    <p class="kicker">05 — Timeline Warp</p>
-    <h2 class="h2">Four years, four control rooms.</h2>
-    <ol class="timeline" id="timeline"></ol>
+    <header class="head reveal">
+      <p class="script head__kicker">Missions</p>
+      <h2>Eighteen builds, four strands.</h2>
+      <p class="head__sub">Most of this work is private: trading, security and client systems. Private builds are described here at a high level, and I can walk you through any of them.</p>
+    </header>
+
+    <div class="strands" id="strandTabs" role="tablist" aria-label="Mission strands" hidden>
+      <button role="tab" id="tab-a" aria-controls="strand-a" aria-selected="true"><b>A</b>AI agents<i>5</i></button>
+      <button role="tab" id="tab-t" aria-controls="strand-t" aria-selected="false" tabindex="-1"><b>T</b>Trading<i>7</i></button>
+      <button role="tab" id="tab-s" aria-controls="strand-s" aria-selected="false" tabindex="-1"><b>S</b>Security<i>3</i></button>
+      <button role="tab" id="tab-p" aria-controls="strand-p" aria-selected="false" tabindex="-1"><b>P</b>Products<i>3</i></button>
+    </div>
+
+    <!-- Strand A -->
+    <div class="strand" id="strand-a" role="tabpanel" aria-labelledby="tab-a">
+      <figure class="strand__art">
+        <img src="assets/art/agents-640.webp" srcset="assets/art/agents-640.webp 640w, assets/art/agents-896.webp 896w" sizes="(max-width: 900px) 92vw, 360px" alt="Illustration: Achu at a desk at dusk with floating diagram panels and a small robot drone" width="896" height="1120" loading="lazy">
+        <figcaption><b>A</b> AI agents</figcaption>
+      </figure>
+      <ol class="mlist">
+        <li class="m">
+          <div class="m__top"><h3>grok-jev-research-desk</h3><a class="chip chip--open" href="https://github.com/achupradeep3050/grok-jev-research-desk" rel="noopener">Open source</a></div>
+          <p>A multi-agent trading-research desk with a human in the loop. Five LLM agents research and score a setup, then a Telegram card waits for approve or reject. Fixed-dollar risk, prompt-injection defence, paper execution by default.</p>
+          <ul class="stack"><li>Python</li><li>xAI Grok</li><li>Telegram Bot API</li><li>Docker</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>Hermes agent brain</h3><span class="chip chip--lock">Private</span></div>
+          <p>My always-on personal agent. An Obsidian vault that syncs both ways, semantic memory, a Telegram gateway and watchdogs. It supervises the other agents.</p>
+          <ul class="stack"><li>Python</li><li>OpenViking</li><li>launchd</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>MiroFish Launch Lab</h3><span class="chip chip--lock">Private, built on a fork</span></div>
+          <p>Tests a launch page, a price or an ad on a panel of simulated AI customers, each with its own budget and personality, then writes a prediction report.</p>
+          <ul class="stack"><li>Python</li><li>Flask</li><li>Vue 3</li><li>Neo4j</li><li>Docker</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>Hermes-USB-Portable</h3><a class="chip chip--open" href="https://github.com/achupradeep3050/Hermes-USB-Portable" rel="noopener">Public fork</a></div>
+          <p>My fork of a portable AI agent that runs from a USB stick. I hardened the Windows installer and verified the stack on Apple Silicon.</p>
+          <ul class="stack"><li>Bash</li><li>Batch</li><li>Python</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>jobmind-agent</h3><a class="chip chip--open" href="https://github.com/achupradeep3050/jobmind-agent" rel="noopener">Open source</a></div>
+          <p>A CrewAI job-application pipeline. It reads the posting, scores the match, tailors the résumé and drafts the cover letter.</p>
+          <ul class="stack"><li>CrewAI</li><li>Streamlit</li><li>Python</li></ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Strand T -->
+    <div class="strand" id="strand-t" role="tabpanel" aria-labelledby="tab-t">
+      <figure class="strand__art">
+        <img src="assets/art/trading-640.webp" srcset="assets/art/trading-640.webp 640w, assets/art/trading-896.webp 896w" sizes="(max-width: 900px) 92vw, 360px" alt="Illustration: Achu in a navy suit in front of a wall of trading monitors" width="896" height="1120" loading="lazy">
+        <figcaption><b>T</b> Trading systems</figcaption>
+      </figure>
+      <ol class="mlist">
+        <li class="m">
+          <div class="m__top"><h3>AetherHFT</h3><span class="chip chip--lock">Private, commercial</span></div>
+          <p>A high-performance trading engine for MetaTrader 5. It is a Windows desktop product with built-in risk controls, licensing and in-app updates.</p>
+          <ul class="stack"><li>C#</li><li>.NET 8 WPF</li><li>xUnit</li><li>Cloudflare Workers</li><li>GitHub Actions</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>R2A Spot and Futures bots</h3><span class="chip chip--lock">Private</span></div>
+          <p>Multi-client Binance spot and futures bots with a Windows operator app, per-account risk limits and Telegram control.</p>
+          <ul class="stack"><li>Python</li><li>TypeScript</li><li>C# WPF</li><li>Binance API</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>KESTREL</h3><span class="chip chip--lock">Private</span></div>
+          <p>A multi-account Binance spot trading bot with a live dashboard, per-account risk limits and a kill switch. Every rule is measured before it goes near real money.</p>
+          <ul class="stack"><li>Python</li><li>FastAPI</li><li>SQLite</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>VectisSplit</h3><span class="chip chip--lock">Private</span></div>
+          <p>A non-custodial subscription splitter with multi-tier referral payouts. Every payment is verified on-chain through a signed webhook backend.</p>
+          <ul class="stack"><li>Solidity</li><li>OpenZeppelin</li><li>Foundry</li><li>TypeScript</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>mt5-lab</h3><span class="chip chip--lock">Private</span></div>
+          <p>Eleven native MQL5 expert advisors with a headless compile and backtest toolchain. Each one ships with its own measured numbers and a control.</p>
+          <ul class="stack"><li>MQL5</li><li>MetaTrader 5</li><li>Python</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>pulse-gold-system</h3><span class="chip chip--lock">Private</span></div>
+          <p>A live gold signal system: a trading cockpit, five public signal sites, and WhatsApp and Telegram broadcast.</p>
+          <ul class="stack"><li>FastAPI</li><li>Node</li><li>TradingView feed</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>crypto</h3><a class="chip chip--open" href="https://github.com/achupradeep3050/crypto" rel="noopener">Open source</a></div>
+          <p>A distributed crypto mean-reversion bot for BTC, ETH and DOGE, with a Windows MT5 agent bridge.</p>
+          <ul class="stack"><li>Django</li><li>Celery</li><li>CCXT</li><li>MT5</li></ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Strand S -->
+    <div class="strand" id="strand-s" role="tabpanel" aria-labelledby="tab-s">
+      <figure class="strand__art">
+        <img src="assets/art/security-640.webp" srcset="assets/art/security-640.webp 640w, assets/art/security-896.webp 896w" sizes="(max-width: 900px) 92vw, 360px" alt="Illustration: Achu with his hood up at a security operations desk, lit by a wall display" width="896" height="1120" loading="lazy">
+        <figcaption><b>S</b> Security and infrastructure</figcaption>
+      </figure>
+      <ol class="mlist">
+        <li class="m">
+          <div class="m__top"><h3>exhume</h3><span class="chip chip--lock">Private</span></div>
+          <p>Deleted-file recovery for Linux servers. One static binary, signed releases, and .deb and .rpm packages install-tested on 14 distro releases.</p>
+          <ul class="stack"><li>Go</li><li>Shell</li><li>ed25519 signing</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>Wazuh AI SOC portal</h3><span class="chip chip--lock">Private</span></div>
+          <p>An AI threat-hunting portal over a Wazuh SIEM. A local LLM triages alerts, alert mail follows a policy, and tagged deploys roll back on failure.</p>
+          <ul class="stack"><li>FastAPI</li><li>Ollama</li><li>OpenSearch</li><li>systemd</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>VA-Opensource-Audit</h3><span class="chip chip--lock">Private</span></div>
+          <p>A self-hosted SOC dashboard. Agentless vulnerability audits over Ansible, ClamAV fleet management, OpenVAS / GVM scans, and JWT + TOTP login with four role tiers.</p>
+          <ul class="stack"><li>Ansible</li><li>Node.js</li><li>MariaDB</li></ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Strand P -->
+    <div class="strand" id="strand-p" role="tabpanel" aria-labelledby="tab-p">
+      <figure class="strand__art">
+        <img src="assets/art/ops-640.webp" srcset="assets/art/ops-640.webp 640w, assets/art/ops-896.webp 896w" sizes="(max-width: 900px) 92vw, 360px" alt="Illustration: Achu in a server room aisle holding an open laptop" width="896" height="1120" loading="lazy">
+        <figcaption><b>P</b> Products and platforms</figcaption>
+      </figure>
+      <ol class="mlist">
+        <li class="m">
+          <div class="m__top"><h3>Breakout International Academy</h3><a class="chip chip--open" href="https://breakoutintlacademy.com/" rel="noopener">Live site</a></div>
+          <p>A trading academy's platform: the public website, plus a student portal with course delivery, a CRM and payments.</p>
+          <ul class="stack"><li>Astro</li><li>Next.js</li><li>TypeScript</li><li>SQLite</li><li>Cloudflare</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>ALT_MENDER</h3><span class="chip chip--lock">Private</span></div>
+          <p>A marketing CRM with per-rep data scoping. It shipped with a handover pack and a security review of nine findings, each fixed and pinned by a test.</p>
+          <ul class="stack"><li>Django</li><li>PostgreSQL</li><li>Docker</li></ul>
+        </li>
+        <li class="m">
+          <div class="m__top"><h3>pulse-crm</h3><span class="chip chip--lock">Private</span></div>
+          <p>A CRM, a public ad funnel and WhatsApp commerce on one database. Backup and restore were proven by destroying and restoring live data.</p>
+          <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li></ul>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<!-- ============ CERTIFICATIONS ============ -->
-<section id="certs" class="section certs" data-cam="experience" data-screen-label="Certifications">
+<!-- ================= MAP ================= -->
+<section class="sec map" id="map" data-zone="The Map">
   <div class="wrap">
-    <p class="kicker">06 — Holo Badges</p>
-    <h2 class="h2">Credentials, charged.</h2>
-    <div class="badges" id="badges"></div>
-    <p class="edu">Education · <strong>BCA</strong>, Rabindranath Tagore University &nbsp;·&nbsp; <strong>B.Com</strong>, CHMM College, Kerala</p>
+    <header class="head reveal">
+      <p class="script head__kicker">The map</p>
+      <h2>Kerala, Dubai, Kerala.</h2>
+    </header>
+    <div class="map__grid">
+      <figure class="chart reveal">
+        <svg viewBox="0 0 520 420" role="img" aria-labelledby="chartTitle">
+          <title id="chartTitle">Stylised map of the Arabian Sea with markers at Dubai and Kerala and a route between them</title>
+          <defs>
+            <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/></pattern>
+          </defs>
+          <rect class="chart__bg" width="520" height="420"/>
+          <rect width="520" height="420" fill="url(#grid)"/>
+          <path class="chart__land" d="M0 0H232L214 22L186 30L158 58L128 66L112 92L84 98L92 124L60 152L34 150L0 176Z"/>
+          <path class="chart__land" d="M300 0H520V420H452L440 388L428 352L410 318L398 276L384 236L368 196L360 150L338 128L330 92L302 70L288 40Z"/>
+          <path class="chart__road" d="M0 60L70 76L128 66"/>
+          <path class="chart__road" d="M520 120L440 170L398 276"/>
+          <path class="chart__road" d="M440 170L470 300L452 420"/>
+          <path class="chart__route" d="M124 86C200 190 300 300 414 338"/>
+          <g class="chart__pin" transform="translate(124 86)"><circle r="13"/><text y="5" text-anchor="middle">D</text></g>
+          <g class="chart__pin chart__pin--home" transform="translate(414 338)"><circle r="13"/><text y="5" text-anchor="middle">K</text></g>
+          <text class="chart__label" x="146" y="80">Dubai, UAE</text>
+          <text class="chart__label" x="404" y="378" text-anchor="end">Aluva, Kerala</text>
+          <text class="chart__sea" x="56" y="338">Arabian Sea</text>
+        </svg>
+        <figcaption>Not to scale. Drawn for the route, not the coastline.</figcaption>
+      </figure>
+
+      <ol class="log">
+        <li class="reveal">
+          <span class="log__when">Apr 2024 to now</span>
+          <h3>DevOps Engineer</h3>
+          <p class="log__co">PanApps Inc. · Kerala, India</p>
+          <p>Linux server infrastructure for enterprise clients, including Apache/NiFi clusters and Docker deployments. CI/CD with Jenkins and Ansible. Zabbix monitoring, Wazuh SIEM and fail2ban.</p>
+        </li>
+        <li class="reveal">
+          <span class="log__when">2023 · six-month contract</span>
+          <h3>Linux System Administrator</h3>
+          <p class="log__co">IPSR Solutions Ltd · Kerala, India</p>
+          <p>Kernel upgrades, firewall, SELinux and LDAP. Apache, SAMBA, NFS, FTP and iSCSI services, scheduled backups and monitoring.</p>
+        </li>
+        <li class="reveal">
+          <span class="log__when">Dec 2021 to Apr 2023</span>
+          <h3>System Administrator</h3>
+          <p class="log__co">Leadership Domestic Workers Service Center · Dubai, UAE</p>
+          <p>Windows Server 2016 and Linux infrastructure. Networks, firewalls and secure links for UAE government integrations. Supported 100+ end users.</p>
+        </li>
+        <li class="reveal">
+          <span class="log__when">Jun 2014 to Jul 2017 · part-time</span>
+          <h3>Network Administrator</h3>
+          <p class="log__co">Ravis Agencies · Kerala, India</p>
+          <p>Set up the office LAN/WAN, installed and maintained the machines on it, ran backups and wrote the IT policies.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="papers">
+      <article class="paper reveal">
+        <span class="paper__tag">Licence</span>
+        <h3>RHCE</h3>
+        <p>Red Hat Certified Engineer</p>
+      </article>
+      <article class="paper reveal">
+        <span class="paper__tag">Licence</span>
+        <h3>RHCSA</h3>
+        <p>Red Hat Certified System Administrator<br>Cert ID 170-179-113</p>
+      </article>
+      <article class="paper paper--open reveal">
+        <span class="paper__tag">Training</span>
+        <h3>CEH course</h3>
+        <p>Certified Ethical Hacker coursework completed. The certification exam is not yet taken.</p>
+      </article>
+      <article class="paper reveal">
+        <span class="paper__tag">Education</span>
+        <h3>BCA, B.Com</h3>
+        <p>BCA, Rabindranath Tagore University<br>B.Com with Computer Application, Kerala University</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="section contact" data-cam="contact" data-screen-label="Contact">
-  <div class="wrap contact__wrap">
-    <p class="kicker">07 — Open a Channel</p>
-    <div class="terminal" id="terminal">
-      <div class="terminal__bar"><span></span><span></span><span></span><em>achu@cosmos: ~</em></div>
-      <pre class="terminal__body" id="terminalbody"></pre>
+<!-- ================= CONTACT ================= -->
+<section class="sec contact" id="contact" data-zone="Contacts">
+  <picture class="contact__art" aria-hidden="true">
+    <img src="assets/art/coast-1600.webp" srcset="assets/art/coast-1600.webp 1600w, assets/art/coast-2688.webp 2688w" sizes="100vw" alt="" width="2688" height="1152" loading="lazy">
+  </picture>
+  <div class="wrap contact__grid">
+    <div class="contact__text">
+      <header class="head reveal">
+        <p class="script head__kicker">Contacts</p>
+        <h2>Call it in.</h2>
+      </header>
+      <p class="contact__line reveal">Want a walkthrough of a private build, or have something worth building together? Email is the fastest way to reach me.</p>
+      <a class="btn btn--primary reveal" href="mailto:achupradeep3050@gmail.com">Send an email</a>
     </div>
-    <div class="contact__links">
-      <a class="contact-link magnetic" href="mailto:achupradeep3050@gmail.com">
-        <i data-i="mail"></i><span><b>Email</b>achupradeep3050@gmail.com</span>
-      </a>
-      <a class="contact-link magnetic" href="https://github.com/achupradeep3050" target="_blank" rel="noopener">
-        <i data-i="gh"></i><span><b>GitHub</b>github.com/achupradeep3050</span>
-      </a>
-      <a class="contact-link magnetic" href="https://www.linkedin.com/in/achu-pradeep-702667404" target="_blank" rel="noopener">
-        <i data-i="in"></i><span><b>LinkedIn</b>achu-pradeep-702667404</span>
-      </a>
-      <a class="contact-link magnetic" href="tel:+917055777055">
-        <i data-i="ph"></i><span><b>Phone</b>+91 70557 77055</span>
-      </a>
+
+    <div class="phone reveal" aria-label="Contact list">
+      <div class="phone__bar" aria-hidden="true"><span id="phoneClock">--:--</span><span class="phone__sig"><i></i><i></i><i></i><i></i></span></div>
+      <p class="phone__title">Contacts</p>
+      <ul class="phone__list">
+        <li><a href="mailto:achupradeep3050@gmail.com"><b>E</b><span><strong>Email</strong><small>achupradeep3050@gmail.com</small></span></a></li>
+        <li><a href="https://github.com/achupradeep3050" rel="noopener me"><b>G</b><span><strong>GitHub</strong><small>github.com/achupradeep3050</small></span></a></li>
+        <li><a href="https://www.linkedin.com/in/achu-pradeep-702667404" rel="noopener me"><b>L</b><span><strong>LinkedIn</strong><small>in/achu-pradeep-702667404</small></span></a></li>
+        <li><a href="tel:+917055777055"><b>P</b><span><strong>Phone</strong><small>+91 70557 77055</small></span></a></li>
+        <li><a href="assets/Achu_Pradeep_Resume.pdf" download><b>R</b><span><strong>Résumé</strong><small>PDF, 220 KB</small></span></a></li>
+      </ul>
     </div>
-    <a class="btn btn--primary magnetic contact__resume" href="assets/Achu-Pradeep-Resume.pdf?v=20261008" target="_blank" rel="noopener">Download Resume</a>
   </div>
 </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__row">
-    <span class="nav__name">ACHU<em>PRADEEP</em></span>
-    <span class="footer__meta">Aluva, Kerala · India &nbsp;//&nbsp; Built in a dark world, 2026</span>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><b>Achu Pradeep</b> · Aluva, Kerala · 2026</p>
+    <p>Plain HTML, CSS and JavaScript. No frameworks, no trackers, no cookies.</p>
+    <p class="foot__fine">A fan homage to open-world game art. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. The illustrations are original and AI-assisted, made from my own photos.</p>
   </div>
 </footer>
 
-<!-- ============ PROJECT MODAL ============ -->
-<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__card" role="document">
-    <button class="modal__close" data-close type="button" aria-label="Close">✕</button>
-    <div class="modal__media" id="modal-media"></div>
-    <div class="modal__info">
-      <span class="modal__idx" id="modal-idx"></span>
-      <h3 class="modal__title" id="modal-title"></h3>
-      <p class="modal__desc" id="modal-desc"></p>
-      <ul class="tags" id="modal-tags"></ul>
-      <div class="modal__actions">
-        <a class="btn btn--primary" id="modal-gh" target="_blank" rel="noopener">View on GitHub</a>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- HUD: zone name (bottom right) and help box (top left) -->
+<div class="zone script" id="zone" aria-hidden="true"></div>
+<div class="help" id="help" role="status" aria-live="polite"></div>
 
-<script src="app.js" type="module"></script>
+<script src="app.js?v=3.0.0" defer></script>
 </body>
 </html>
