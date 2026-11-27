@@ -24,7 +24,8 @@
     const canHover = matchMedia('(hover: hover) and (min-width: 900px)').matches;
     let hinted = false;
     try { hinted = sessionStorage.getItem('ap_hint') === '1'; sessionStorage.setItem('ap_hint', '1'); } catch (e) { /* ignore */ }
-    if (canHover && !hinted && !reduced) setTimeout(() => help('Tip: type <b>ALUVA</b> anywhere for a cheat.'), 1400);
+    const tip = () => (helpEl.classList.contains('show') ? setTimeout(tip, 1500) : help('Tip: type <b>ALUVA</b> anywhere for a cheat.'));
+    if (canHover && !hinted && !reduced) setTimeout(tip, 1400);
   }
   function endLoader() {
     if (loaderDone) return;
@@ -216,6 +217,146 @@
     });
     strandBox.hidden = false;
     show(0);
+  }
+
+  /* ---------- radio: looping background music ---------- */
+  const radioBtn = $('#radio');
+  if (radioBtn) {
+    const SRC = 'assets/audio/radio.mp3';
+    const VOL = 0.3;      /* master volume */
+    const XFADE = 1.2;    /* seconds of overlap at the loop seam */
+    const PAD = 0.03;     /* skip the encoder padding at both ends */
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const hover = matchMedia('(hover: hover)').matches;
+    let ctx, master, buffer, el, pumpTimer;
+    let nextAt = 0;
+    let firstSeg = true;
+    let loading = false;
+    let on = false;
+    let unbindKick = () => {};
+    let pref = null;
+    try { pref = localStorage.getItem('ap_radio'); } catch (e) { /* ignore */ }
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+    const curve = (up) => {
+      const a = new Float32Array(33);
+      for (let i = 0; i < 33; i++) a[i] = up ? Math.sin((i / 32) * Math.PI / 2) : Math.cos((i / 32) * Math.PI / 2);
+      return a;
+    };
+    const UP = curve(true);
+    const DOWN = curve(false);
+
+    const paint = () => {
+      radioBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      radioBtn.title = on ? 'Radio on' + (hover ? ' (M to mute)' : '') : 'Radio off' + (hover ? ' (M to play)' : '');
+    };
+    const remember = (v) => { try { localStorage.setItem('ap_radio', v); } catch (e) { /* ignore */ } };
+    const fadeTo = (v, secs) => {
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(v, t + secs);
+    };
+
+    /* Schedules each pass of the clip a little ahead of time; passes overlap by XFADE with equal-power fades. */
+    function pump() {
+      if (!on || !buffer || ctx.state !== 'running') return;
+      const len = buffer.duration - PAD * 2;
+      while (nextAt < ctx.currentTime + 1.5) {
+        const t = Math.max(nextAt, ctx.currentTime + 0.03);
+        const src = ctx.createBufferSource();
+        const g = ctx.createGain();
+        src.buffer = buffer;
+        src.connect(g);
+        g.connect(master);
+        if (firstSeg) { g.gain.value = 1; firstSeg = false; } else { g.gain.value = 0; g.gain.setValueCurveAtTime(UP, t, XFADE); }
+        g.gain.setValueCurveAtTime(DOWN, t + len - XFADE, XFADE);
+        src.start(t, PAD, len);
+        nextAt = t + len - XFADE;
+      }
+    }
+    function arm() {
+      fadeTo(VOL, 1.2);
+      pump();
+      clearInterval(pumpTimer);
+      pumpTimer = setInterval(pump, 400);
+    }
+    function fallback() {
+      /* No Web Audio, or decoding failed: a plain looping element. */
+      if (!el) { el = new Audio(SRC); el.loop = true; el.volume = VOL; }
+      if (on) el.play().catch(() => { on = false; paint(); });
+    }
+    function start() {
+      if (on) return;
+      on = true;
+      paint();
+      if (el || !AC) { fallback(); return; }
+      if (!ctx) {
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0;
+        master.connect(ctx.destination);
+      }
+      const ready = ctx.resume ? ctx.resume() : Promise.resolve();
+      ready.then(() => {
+        if (!on) return;
+        if (buffer) { arm(); return; }
+        if (loading) return;
+        loading = true;
+        fetch(SRC)
+          .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+          .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+          .then((b) => { buffer = b; loading = false; if (on) arm(); })
+          .catch(() => { loading = false; fallback(); });
+      }).catch(() => { on = false; paint(); });
+    }
+    function stop() {
+      if (!on) return;
+      on = false;
+      paint();
+      clearInterval(pumpTimer);
+      if (el) el.pause();
+      if (ctx && master) {
+        fadeTo(0, 0.25);
+        setTimeout(() => { if (!on && ctx.state === 'running') ctx.suspend(); }, 320);
+      }
+    }
+    function toggle() {
+      unbindKick();
+      if (on) { stop(); remember('off'); } else { start(); remember('on'); }
+    }
+
+    radioBtn.hidden = false;
+    paint();
+    radioBtn.addEventListener('click', toggle);
+    addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      if (e.key === 'm' || e.key === 'M') toggle();
+    });
+    d.addEventListener('visibilitychange', () => {
+      if (!on) return;
+      if (ctx) { if (d.hidden) ctx.suspend(); else ctx.resume(); }
+      if (el) { if (d.hidden) el.pause(); else el.play().catch(() => {}); }
+    });
+
+    /* Browsers only allow sound after a real click, tap or key press, so the music starts on the first one,
+       unless the visitor turned it off before or asked the browser to save data. */
+    if (pref !== 'off' && !saveData) {
+      const unbind = () => { removeEventListener('pointerup', kick, true); removeEventListener('keydown', kick, true); };
+      unbindKick = unbind;
+      function kick(e) {
+        if (e.type === 'keydown') {
+          const plain = (e.key && e.key.length === 1 && e.key !== ' ') || e.key === 'Enter';
+          if (!plain || e.metaKey || e.ctrlKey || e.altKey || e.key === 'm' || e.key === 'M') return;
+        }
+        unbind();
+        if (on || radioBtn.contains(e.target)) return;
+        start();
+        help(hover ? 'Radio on. Press <b>M</b> or use the Radio button to mute.' : 'Radio on. Tap the bars at the top to mute.', 5200);
+      }
+      addEventListener('pointerup', kick, true);
+      addEventListener('keydown', kick, true);
+    }
   }
 
   /* ---------- cheat code: type "aluva" ---------- */
